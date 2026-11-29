@@ -5,31 +5,36 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 <BaseLayout pageTitle="Not found">
     <section class="hero page-container not-found" aria-labelledby="not-found-title">
         <div class="hero-content error-content">
-            <p class="error-code text-accent" aria-hidden="true">404</p>
+            <p class="error-code text-error" aria-hidden="true">404</p>
             <h1 id="not-found-title" class="sr-only">Page not found</h1>
             <p class="error-message">The page may have moved, or it never existed.</p>
-            <a class="link" href="/"><span aria-hidden="true">←</span> Back home</a>
+            <a class="link back-home" href="/"><span aria-hidden="true">←</span> back home</a>
         </div>
     </section>
 </BaseLayout>
 <style>
     .not-found {
-        min-height: 70svh;
-        padding-block: var(--space-9);
+        min-height: 68svh;
+        padding-block: var(--space-8);
     }
     .error-content {
         flex-direction: column;
         text-align: center;
-        gap: var(--space-5);
+        gap: var(--space-4);
         padding: 0;
     }
     .error-code {
-        font-size: clamp(4rem, 12vw, 7rem);
-        letter-spacing: -0.1em;
+        font-size: clamp(3.5rem, 10vw, 6rem);
+        font-weight: 500;
+        letter-spacing: -0.06em;
         line-height: 1;
     }
     .error-message {
         max-width: 30rem;
         line-height: var(--leading-body);
+    }
+    .back-home {
+        font-size: var(--text-small);
+        text-transform: lowercase;
     }
 </style>

@@ -89,6 +89,11 @@ const ogImage = new URL(pageImage ?? site.defaultImage, siteUrl).href;
         <div class="site-shell">
             <div class="header-slot">
                 <Header />
+                <div class="scroll-progress" aria-hidden="true">
+                    <div class="page-container scroll-progress__track">
+                        <span class="scroll-progress__fill"></span>
+                    </div>
+                </div>
             </div>
             <main id="main-content">
                 <slot />
@@ -121,8 +126,42 @@ const ogImage = new URL(pageImage ?? site.defaultImage, siteUrl).href;
     }
     .header-slot {
         position: sticky;
-        top: calc(-1 * var(--ticker-height));
+        top: 0;
         z-index: 20;
+    }
+    .scroll-progress {
+        display: none;
+        padding-inline: var(--page-gutter);
+        padding-bottom: var(--space-2);
+        background: var(--color-base-100);
+        pointer-events: none;
+    }
+    .scroll-progress__track {
+        position: relative;
+        height: 5px;
+    }
+    .scroll-progress__track::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: var(--scroll-track-width, 100%);
+        height: 100%;
+        background: repeating-linear-gradient(to right, var(--color-base-300) 0 4px, transparent 4px 7px);
+    }
+    .scroll-progress__fill {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(calc(var(--scroll-track-width, 100%) / -2));
+        display: block;
+        height: 100%;
+        width: var(--scroll-fill-width, 0px);
+        background: repeating-linear-gradient(to right, var(--color-primary) 0 4px, transparent 4px 7px);
+    }
+    :global([data-scrollable="true"]) .scroll-progress {
+        display: block;
     }
     main {
         position: relative;
