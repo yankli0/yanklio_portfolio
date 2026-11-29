@@ -8,21 +8,27 @@
         forest --prefersdark;
     include:
         rootcolor, svg, rootscrollgutter, properties, scrollbar, rootscrolllock, button, badge, navbar, link, footer,
-        card, list, tab, hero, indicator, toggle, label, table, join;
+        hero, table;
 }
 @plugin "daisyui/theme" {
     name: "garden";
     default: true;
-    --color-primary: #c6826f;
-    --color-primary-content: #060505;
-    --color-accent: #865d45;
-    --color-accent-content: #fbfaf6;
-    --color-secondary: #d5cfc3;
-    --color-secondary-content: #2d2a26;
-    --color-base-100: #fbfaf6;
-    --color-base-200: #f2efe8;
-    --color-base-300: #d5cfc3;
-    --color-base-content: #2d2a26;
+    --color-base-100: #f6eedb;
+    --color-base-200: #ede3cb;
+    --color-base-300: #dfd2b6;
+    --color-base-content: #2b2723;
+    --color-primary: #d9a938;
+    --color-primary-content: #2b2723;
+    --color-secondary: #ede3cb;
+    --color-secondary-content: #2b2723;
+    --color-accent: #a8502c;
+    --color-accent-content: #f6eedb;
+    --color-info: #3d6f7d;
+    --color-info-content: #f6eedb;
+    --color-success: #467343;
+    --color-success-content: #f6eedb;
+    --color-error: #a42b29;
+    --color-error-content: #f6eedb;
     --radius-selector: 0.125rem;
     --radius-field: 0.125rem;
     --radius-box: 0.125rem;
@@ -32,16 +38,22 @@
 @plugin "daisyui/theme" {
     name: "forest";
     prefersdark: true;
-    --color-primary: #c6866f;
-    --color-primary-content: #1c120c;
-    --color-accent: #b68662;
-    --color-accent-content: #1c120c;
-    --color-secondary: #3d382f;
-    --color-secondary-content: #f0ede5;
-    --color-base-100: #17140f;
-    --color-base-200: #100e0a;
-    --color-base-300: #2b261e;
-    --color-base-content: #f0ede5;
+    --color-base-100: #1b1814;
+    --color-base-200: #25211b;
+    --color-base-300: #352f27;
+    --color-base-content: #ece2cc;
+    --color-primary: #d9a938;
+    --color-primary-content: #1b1814;
+    --color-secondary: #25211b;
+    --color-secondary-content: #ece2cc;
+    --color-accent: #df8b5c;
+    --color-accent-content: #1b1814;
+    --color-info: #7ab0bd;
+    --color-info-content: #1b1814;
+    --color-success: #8ab87c;
+    --color-success-content: #1b1814;
+    --color-error: #e06c65;
+    --color-error-content: #1b1814;
     --radius-selector: 0.125rem;
     --radius-field: 0.125rem;
     --radius-box: 0.125rem;
@@ -57,6 +69,7 @@
 @layer base {
     html {
         font-family: var(--font-mono);
+        font-size: 16px;
         font-synthesis: weight;
         scroll-behavior: smooth;
         scroll-padding-top: var(--sticky-header-offset);
@@ -68,14 +81,16 @@
     body {
         margin: 0;
         min-width: 0;
+        font-size: var(--text-body);
     }
     ::selection {
         background: var(--color-primary);
         color: var(--color-primary-content);
     }
     :focus-visible {
-        outline: 2px solid var(--color-accent);
-        outline-offset: 4px;
+        outline: 2px solid var(--color-info);
+        outline-offset: 3px;
+        border-radius: var(--radius-field);
     }
     img {
         max-width: 100%;
@@ -106,116 +121,68 @@
 }
 
 @utility btn {
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
     font-size: var(--text-small);
-    border: var(--rule-width) solid var(--rule-border);
-    box-shadow: var(--press-offset) var(--press-offset) 0 var(--rule-color);
+    font-weight: 400;
+    text-transform: lowercase;
+    letter-spacing: 0.01em;
+    border: 0;
+    box-shadow: none;
     & svg {
-        width: 1.15rem;
-        height: 1.15rem;
+        width: 1.05rem;
+        height: 1.05rem;
     }
-    &:disabled {
-        box-shadow: none;
-    }
-}
-
-@utility btn-ghost {
-    box-shadow: none;
-}
-
-.btn:not(.btn-ghost):not(:disabled):active {
-    transform: translate(var(--press-offset), var(--press-offset));
-    box-shadow: none;
-}
-
-@utility badge-outline {
-    border-color: var(--rule-color);
 }
 
 @utility link {
-    text-underline-offset: 0.2em;
+    color: var(--color-success);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklch, var(--color-success) 50%, transparent);
+    text-underline-offset: 0.28em;
     text-decoration-thickness: 1px;
+    border-radius: var(--radius-field);
+    transition:
+        background-color 140ms ease,
+        color 140ms ease,
+        text-decoration-color 140ms ease;
     &:hover {
-        text-decoration-thickness: 2px;
+        background: var(--color-primary);
+        color: var(--color-primary-content);
+        text-decoration-color: transparent;
     }
 }
 
 .heading,
 .post-content :is(h1, h2, h3) {
-    font-weight: 500;
-    line-height: 1.2;
-    letter-spacing: -0.05em;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
     margin: 0;
     overflow-wrap: anywhere;
-    scroll-margin-top: var(--space-3);
+    scroll-margin-top: var(--sticky-header-offset);
 }
 .heading--page,
 .post-content h1 {
     font-size: var(--text-page-title);
-    text-transform: uppercase;
-    padding-block: var(--space-3);
+    color: var(--color-base-content);
 }
 .heading--section,
 .post-content h2 {
     font-size: var(--text-section-title);
-    text-transform: uppercase;
-    padding-block: var(--space-3);
+    color: var(--color-info);
+    text-transform: lowercase;
+    letter-spacing: 0.01em;
 }
 .heading--subsection,
 .post-content h3 {
     font-size: var(--text-lead);
+    color: var(--color-base-content);
 }
 .heading--label {
-    font-size: var(--text-small);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: var(--text-section-title);
+    color: var(--color-info);
+    text-transform: lowercase;
+    letter-spacing: 0.01em;
 }
 .post-content :is(h1, h2, h3) {
-    margin-block: var(--space-8) var(--space-4);
-}
-
-.layout-rule--top,
-.layout-rule--bottom,
-.heading--page,
-.heading--section,
-.post-content :is(h1, h2) {
-    position: relative;
-}
-
-.layout-rule--top::before,
-.layout-rule--bottom::after,
-.heading--page::after,
-.heading--section::before,
-.heading--section::after,
-.post-content h1::before,
-.post-content h1::after,
-.post-content h2::before,
-.post-content h2::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    width: 100%;
-    border-top: var(--rule-width) solid var(--rule-color);
-    pointer-events: none;
-}
-
-.heading--page::after {
-    left: calc(50% - 50cqw);
-    width: 100cqw;
-}
-
-.layout-rule--top::before,
-.heading--section::before,
-.post-content h1::before,
-.post-content h2::before {
-    top: 0;
-}
-
-.layout-rule--bottom::after,
-.heading--page::after,
-.heading--section::after,
-.post-content h1::after,
-.post-content h2::after {
-    bottom: 0;
+    margin-block: var(--space-7) var(--space-3);
 }
