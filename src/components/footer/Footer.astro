@@ -3,7 +3,7 @@ import { site } from "../../config/site";
 const currentYear = new Date().getFullYear();
 ---
 
-<footer class="site-footer bg-base-200 layout-rule--top">
+<footer class="site-footer bg-base-100">
     <div class="footer page-container footer-inner">
         <span>© {currentYear} {site.name}</span>
         <span>v0.8.18</span>
@@ -12,14 +12,16 @@ const currentYear = new Date().getFullYear();
 </footer>
 <style>
     .site-footer {
-        padding: var(--space-6) var(--page-gutter);
+        padding: var(--space-7) var(--page-gutter) var(--space-6);
     }
     .footer-inner {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: var(--space-4);
+        color: var(--color-accent);
         font-size: var(--text-small);
+        text-transform: lowercase;
     }
     @media (max-width: 700px) {
         .footer-inner {

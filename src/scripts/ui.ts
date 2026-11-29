@@ -41,37 +41,55 @@ function setupTheme() {
         }
     });
 
-    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () =>
-        applyTheme(preferredTheme()),
-    );
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => applyTheme(preferredTheme()));
 
     window.addEventListener("storage", (event) => {
         if (event.key === themeStorageKey || event.key === null) applyTheme(preferredTheme());
     });
 }
 
-function setupTabs() {
-    const row = document.querySelector<HTMLElement>(".tabs-row");
-    if (!row) return;
+function setupScrollIndicators() {
+    const root = document.documentElement;
+    const track = document.querySelector<HTMLElement>(".scroll-progress__track");
+    const threshold = 4;
+    const barWidth = 4;
+    const gapWidth = 3;
+    const step = barWidth + gapWidth;
+    let scheduled = false;
 
-    const tabs = [...row.querySelectorAll<HTMLAnchorElement>(".site-tabs > .tab")];
-    const prev = row.querySelector<HTMLButtonElement>("[data-tabs-prev]")!;
-    const next = row.querySelector<HTMLButtonElement>("[data-tabs-next]")!;
+    const update = () => {
+        scheduled = false;
+        const maxScroll = Math.max(root.scrollHeight - window.innerHeight, 0);
+        const scrollable = maxScroll > threshold;
+        root.dataset.scrollable = String(scrollable);
+        if (!scrollable) return;
 
-    const position = () => Math.max(tabs.findIndex((tab) => tab.getAttribute("aria-current") === "page"), 0);
+        const progress = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
+        const availableWidth = track?.clientWidth ?? 0;
+        const segments = Math.max(Math.floor((availableWidth + gapWidth) / step), 1);
+        const exactTrackWidth = segments * step - gapWidth;
+        const filledSegments = Math.round(progress * segments);
+        const exactFillWidth = filledSegments > 0 ? filledSegments * step - gapWidth : 0;
 
-    const syncArrows = () => {
-        const current = position();
-        prev.disabled = current <= 0;
-        next.disabled = current >= tabs.length - 1;
+        root.style.setProperty("--scroll-track-width", `${exactTrackWidth}px`);
+        root.style.setProperty("--scroll-fill-width", `${exactFillWidth}px`);
     };
 
-    const step = (direction: number) => tabs[position() + direction]?.click();
+    const schedule = () => {
+        if (scheduled) return;
+        scheduled = true;
+        window.requestAnimationFrame(update);
+    };
 
-    syncArrows();
-    prev.addEventListener("click", () => step(-1));
-    next.addEventListener("click", () => step(1));
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+    window.addEventListener("load", schedule);
+
+    if ("ResizeObserver" in window) {
+        new ResizeObserver(schedule).observe(document.body);
+    }
 }
 
 setupTheme();
-setupTabs();
+setupScrollIndicators();

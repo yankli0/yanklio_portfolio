@@ -3,7 +3,7 @@ import { Icon } from "astro-icon/components";
 ---
 
 <button
-    class="btn btn-primary btn-square theme-toggle"
+    class="btn btn-ghost btn-square btn-sm theme-toggle"
     aria-label="Dark theme"
     aria-pressed="false"
     type="button"
@@ -13,6 +13,16 @@ import { Icon } from "astro-icon/components";
     <Icon class="moon" name="ic:baseline-dark-mode" aria-hidden="true" />
 </button>
 <style>
+    .theme-toggle {
+        color: var(--color-success);
+        min-height: 2rem;
+        width: 2rem;
+        height: 2rem;
+    }
+    .theme-toggle:hover {
+        background: var(--color-base-200);
+        color: var(--color-base-content);
+    }
     .moon {
         display: none;
     }
