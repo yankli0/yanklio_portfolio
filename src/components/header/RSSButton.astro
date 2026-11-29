@@ -2,12 +2,13 @@
 import { Icon } from "astro-icon/components";
 ---
 
-<a class="link rss-link" href="/rss.xml"><Icon name="ic:outline-rss-feed" aria-hidden="true" />RSS feed</a>
+<a class="link rss-link" href="/rss.xml"><Icon name="ic:outline-rss-feed" aria-hidden="true" />rss feed</a>
 <style>
     .rss-link {
         display: inline-flex;
         align-items: center;
         gap: var(--space-1);
+        text-transform: lowercase;
     }
     .rss-link :global(svg) {
         width: 1rem;

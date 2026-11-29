@@ -18,21 +18,23 @@ const allPosts = await getBlogPosts();
             <div class="archive-sources">
                 <RSSButton />
                 <button
-                    class="btn btn-ghost btn-xs"
+                    class="btn btn-ghost btn-xs archive-placeholder"
                     type="button"
                     disabled
                     aria-label="Additional publishing destination coming soon">???</button
                 >
                 <button
-                    class="btn btn-ghost btn-xs"
+                    class="btn btn-ghost btn-xs archive-placeholder"
                     type="button"
                     disabled
                     aria-label="Additional publishing destination coming soon">???</button
                 >
             </div>
         </section>
-        <h2 class="sr-only">All notes</h2>
-        <BlogList posts={allPosts} />
+        <section class="archive-notes" aria-labelledby="notes-list-title">
+            <SectionHeader id="notes-list-title" title="Notes" />
+            <BlogList posts={allPosts} />
+        </section>
     </div>
 </BaseLayout>
 <style>
@@ -41,18 +43,31 @@ const allPosts = await getBlogPosts();
         margin: 0;
     }
     .archive-follow {
-        margin-block: var(--section-gap);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-3) var(--space-5);
+        margin-top: var(--space-6);
+        padding: var(--space-3) var(--space-4);
+        background: var(--color-base-200);
+        border-radius: var(--radius-box);
     }
     .archive-sources {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         gap: var(--space-4);
-        margin-top: var(--space-2);
         font-family: var(--font-mono);
         font-size: var(--text-small);
     }
-    .archive-sources .btn {
-        border: 0;
-        box-shadow: none;
+    .archive-placeholder {
+        background: transparent;
+        color: var(--color-accent);
+        opacity: 0.45;
+        padding-inline: 0.25rem;
+    }
+    .archive-notes {
+        margin-top: var(--space-8);
     }
 </style>

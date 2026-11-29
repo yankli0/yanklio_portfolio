@@ -19,7 +19,7 @@ const titleId = `note-${post.id.replace(/[^a-zA-Z0-9_-]/g, "-")}-title`;
 const readLabel = `Read ${post.data.title}`;
 ---
 
-<Root class:list={["note-header", !isDetail && "layout-rule--bottom"]} aria-labelledby={titleId}>
+<Root class="note-header" aria-labelledby={titleId}>
     <div class="note-header__body">
         {
             isDetail ? (
@@ -27,7 +27,10 @@ const readLabel = `Read ${post.data.title}`;
             ) : (
                 <h2 class="note-header__title">
                     <a class="note-title-link" href={href}>
-                        {post.data.title}
+                        <span class="note-title-link__arrow" aria-hidden="true">
+                            →
+                        </span>
+                        <span>{post.data.title}</span>
                     </a>
                 </h2>
             )
@@ -49,8 +52,8 @@ const readLabel = `Read ${post.data.title}`;
                 </ul>
                 {
                     !isDetail && (
-                        <a class="link" href={href} aria-label={readLabel}>
-                            Read note <span aria-hidden="true">→</span>
+                        <a class="link note-read-link" href={href} aria-label={readLabel}>
+                            read note <span aria-hidden="true">→</span>
                         </a>
                     )
                 }
@@ -59,47 +62,58 @@ const readLabel = `Read ${post.data.title}`;
     </div>
 </Root>
 <style>
-    .note-header {
-        padding-bottom: var(--space-5);
-    }
     .note-header__body {
         display: flex;
         flex-direction: column;
-        gap: var(--space-2);
+        gap: var(--space-1);
     }
     .note-header__title {
         font-size: var(--text-card-title);
         font-weight: 500;
-        letter-spacing: -0.04em;
-        line-height: 1.15;
+        letter-spacing: -0.02em;
+        line-height: 1.3;
         margin: 0;
         overflow-wrap: anywhere;
+    }
+    .note-title-link {
+        display: inline-flex;
+        align-items: baseline;
+        gap: var(--space-1);
+        padding: 0.15rem 0.4rem;
+        margin-left: -0.4rem;
+        border-radius: var(--radius-field);
+        color: var(--color-base-content);
+        text-decoration: none;
+        transition:
+            background-color 140ms ease,
+            color 140ms ease;
+    }
+    .note-title-link__arrow {
+        color: var(--color-error);
+        flex: none;
+    }
+    .note-title-link:hover,
+    .note-title-link:focus-visible {
+        background: var(--color-primary);
+        color: var(--color-primary-content);
+    }
+    .note-title-link:hover .note-title-link__arrow,
+    .note-title-link:focus-visible .note-title-link__arrow {
+        color: var(--color-error);
+    }
+    .note-header__meta {
+        color: var(--color-accent);
+        font-size: var(--text-small);
+        text-transform: lowercase;
     }
     .note-header__panel {
         display: flex;
         flex-direction: column;
-        gap: var(--space-4);
+        gap: var(--space-3);
         margin-top: var(--space-2);
     }
-    .note-header__meta {
-        align-items: baseline;
-        color: color-mix(in oklch, var(--color-base-content) 70%, var(--color-base-100));
-        display: flex;
-        flex-wrap: wrap;
-        font-size: var(--text-small);
-        gap: var(--space-2);
-        justify-content: space-between;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-    }
-    .note-title-link {
-        text-decoration: none;
-    }
-    .note-title-link:hover {
-        text-decoration: underline;
-        text-underline-offset: 0.15em;
-    }
     .note-header__summary {
+        color: var(--color-base-content);
         line-height: var(--leading-body);
         margin: 0;
     }
@@ -108,16 +122,20 @@ const readLabel = `Read ${post.data.title}`;
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: var(--space-4);
+        gap: var(--space-3);
     }
     .note-header__tags {
         display: flex;
         flex-wrap: wrap;
-        gap: var(--space-2);
+        gap: var(--space-1);
+    }
+    .note-read-link {
+        font-size: var(--text-small);
+        text-transform: lowercase;
     }
     @media (max-width: 420px) {
         .note-header__footer {
-            align-items: stretch;
+            align-items: flex-start;
             flex-direction: column;
         }
     }
