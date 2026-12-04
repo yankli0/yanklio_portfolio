@@ -9,7 +9,6 @@ function isDark() {
 function syncThemeControls() {
     document.querySelectorAll<HTMLElement>("[data-theme-toggle]").forEach((toggle) => {
         toggle.setAttribute("aria-pressed", String(isDark()));
-        toggle.setAttribute("aria-label", "Dark theme");
     });
 }
 

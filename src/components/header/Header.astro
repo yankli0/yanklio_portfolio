@@ -4,33 +4,14 @@ import Navigation from "./Navigation.astro";
 import ThemeIcon from "./ThemeIcon.astro";
 ---
 
-<header class="site-header bg-base-100">
-    <div class="navbar page-container top-bar">
-        <Logo />
-        <div class="top-bar__end">
+<header class="bg-base-100 px-gutter">
+    <div class="navbar page-container min-h-header gap-5 px-0 py-4">
+        <div class="navbar-start w-auto">
+            <Logo />
+        </div>
+        <div class="navbar-end ml-auto w-auto gap-5">
             <Navigation />
             <ThemeIcon />
         </div>
     </div>
 </header>
-
-<style>
-    .site-header {
-        padding-inline: var(--page-gutter);
-    }
-    .top-bar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: var(--space-4);
-        min-height: var(--header-height);
-        padding-block: var(--space-3);
-        padding-inline: 0;
-    }
-    .top-bar__end {
-        display: flex;
-        align-items: center;
-        justify-content: flex-end;
-        gap: var(--space-4);
-    }
-</style>

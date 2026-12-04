@@ -3,33 +3,12 @@ import { Icon } from "astro-icon/components";
 ---
 
 <button
-    class="btn btn-ghost btn-square btn-sm theme-toggle"
+    class="btn btn-ghost btn-square btn-sm text-secondary hover:bg-base-200 hover:text-base-content"
     aria-label="Dark theme"
     aria-pressed="false"
     type="button"
     data-theme-toggle
 >
-    <Icon class="sun" name="ic:baseline-wb-sunny" aria-hidden="true" />
-    <Icon class="moon" name="ic:baseline-dark-mode" aria-hidden="true" />
+    <Icon class="[[data-theme='forest']_&]:hidden" name="ic:baseline-wb-sunny" aria-hidden="true" />
+    <Icon class="hidden [[data-theme='forest']_&]:block" name="ic:baseline-dark-mode" aria-hidden="true" />
 </button>
-<style>
-    .theme-toggle {
-        color: var(--color-success);
-        min-height: 2rem;
-        width: 2rem;
-        height: 2rem;
-    }
-    .theme-toggle:hover {
-        background: var(--color-base-200);
-        color: var(--color-base-content);
-    }
-    .moon {
-        display: none;
-    }
-    :global([data-theme="forest"]) .sun {
-        display: none;
-    }
-    :global([data-theme="forest"]) .moon {
-        display: block;
-    }
-</style>
