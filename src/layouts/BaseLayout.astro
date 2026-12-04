@@ -1,4 +1,5 @@
 ---
+import type { ImageMetadata } from "astro";
 import { Font } from "astro:assets";
 import Header from "../components/header/Header.astro";
 import Footer from "../components/footer/Footer.astro";
@@ -6,18 +7,54 @@ import { site, socialLinks } from "../config/site";
 import "../styles/global.css";
 
 interface Props {
+    author?: string;
     pageDescription?: string;
-    pageImage?: string;
+    pageImage?: ImageMetadata | string;
     pageTitle?: string;
     pageType?: "article" | "website";
+    pubDate?: Date;
 }
 
-const { pageTitle = "", pageDescription, pageImage, pageType = "website" } = Astro.props;
+const { author, pageTitle = "", pageDescription, pageImage, pageType = "website", pubDate } = Astro.props;
 const description = pageDescription ?? site.description;
 const resolvedTitle = pageTitle ? `${pageTitle} | ${site.name}` : site.name;
 const siteUrl = Astro.site ?? new URL(Astro.url.origin);
-const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
-const ogImage = new URL(pageImage ?? site.defaultImage, siteUrl).href;
+const canonicalPathname = Astro.url.pathname === "/" ? "/" : Astro.url.pathname.replace(/\/+$/, "");
+const canonicalUrl = new URL(canonicalPathname, siteUrl).href;
+const rssUrl = new URL("/rss.xml", siteUrl).href;
+const rawImage = typeof pageImage === "string" ? pageImage : (pageImage?.src ?? site.defaultImage);
+const ogImage = rawImage ? new URL(rawImage, siteUrl).href : undefined;
+
+const structuredDataGraph: Record<string, unknown>[] = [
+    {
+        "@type": "WebSite",
+        name: site.name,
+        url: siteUrl.href,
+    },
+    {
+        "@type": "Person",
+        name: site.name,
+        url: siteUrl.href,
+        sameAs: socialLinks.map(({ href }) => href),
+    },
+];
+
+if (pageType === "article") {
+    structuredDataGraph.push({
+        "@type": "BlogPosting",
+        headline: pageTitle || site.name,
+        description,
+        url: canonicalUrl,
+        mainEntityOfPage: canonicalUrl,
+        author: {
+            "@type": "Person",
+            name: author ?? site.name,
+            url: siteUrl.href,
+        },
+        ...(pubDate ? { datePublished: pubDate.toISOString() } : {}),
+        ...(ogImage ? { image: ogImage } : {}),
+    });
+}
 ---
 
 <html lang="en" data-theme="garden">
@@ -31,39 +68,40 @@ const ogImage = new URL(pageImage ?? site.defaultImage, siteUrl).href;
         <title>{resolvedTitle}</title>
         <meta name="description" content={description} />
         <link rel="canonical" href={canonicalUrl} />
+        <link rel="alternate" type="application/rss+xml" title={`${site.name} | Notes`} href={rssUrl} />
 
         <meta property="og:type" content={pageType} />
         <meta property="og:url" content={canonicalUrl} />
         <meta property="og:title" content={resolvedTitle} />
         <meta property="og:description" content={description} />
         <meta property="og:site_name" content={site.name} />
-        <meta property="og:image" content={ogImage} />
-        <meta property="og:image:alt" content={`${resolvedTitle} preview`} />
+        {
+            ogImage && (
+                <>
+                    <meta property="og:image" content={ogImage} />
+                    <meta property="og:image:alt" content={`${resolvedTitle} preview`} />
+                </>
+            )
+        }
 
-        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
         <meta name="twitter:title" content={resolvedTitle} />
         <meta name="twitter:description" content={description} />
-        <meta name="twitter:image" content={ogImage} />
-        <meta name="twitter:image:alt" content={`${resolvedTitle} preview`} />
+        {
+            ogImage && (
+                <>
+                    <meta name="twitter:image" content={ogImage} />
+                    <meta name="twitter:image:alt" content={`${resolvedTitle} preview`} />
+                </>
+            )
+        }
 
         <script
             is:inline
             type="application/ld+json"
             set:html={JSON.stringify({
                 "@context": "https://schema.org",
-                "@graph": [
-                    {
-                        "@type": "WebSite",
-                        name: site.name,
-                        url: siteUrl.href,
-                    },
-                    {
-                        "@type": "Person",
-                        name: site.name,
-                        url: siteUrl.href,
-                        sameAs: socialLinks.map(({ href }) => href),
-                    },
-                ],
+                "@graph": structuredDataGraph,
             })}
         />
         <script is:inline>

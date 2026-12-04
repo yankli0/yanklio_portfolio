@@ -1,11 +1,16 @@
-export const site = {
-    defaultImage: "/blog-images/00-personal-photo.jpeg",
+export const site: {
+    readonly defaultImage?: string;
+    readonly description: string;
+    readonly handle: string;
+    readonly location: string;
+    readonly name: string;
+} = {
     description:
         "Personal website and blog of Yaroslav — Full-Stack Developer working with TypeScript, React, Next.js, Node.js, and Python.",
     handle: "yanklio",
     location: "Poznan, PL",
     name: "yankli0",
-} as const;
+};
 
 export const navigationItems = [
     { href: "/", label: "Home" },

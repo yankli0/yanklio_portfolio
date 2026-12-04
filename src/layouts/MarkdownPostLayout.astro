@@ -6,10 +6,17 @@ interface Props {
     post: BlogPost;
 }
 const { post } = Astro.props;
-const { title, description, image } = post.data;
+const { title, description, image, pubDate, author } = post.data;
 ---
 
-<BaseLayout pageTitle={title} pageDescription={description} pageImage={image} pageType="article">
+<BaseLayout
+    pageTitle={title}
+    pageDescription={description}
+    pageImage={image}
+    pageType="article"
+    pubDate={pubDate}
+    author={author}
+>
     <div class="page-container page-top article-page">
         <a class="link back-link" href="/blog"><span aria-hidden="true">←</span> all notes</a>
         <NoteHeader post={post} isDetail />

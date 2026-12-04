@@ -8,6 +8,7 @@ import tailwindcss from "@tailwindcss/vite";
 // https://astro.build/config
 export default defineConfig({
     site: "https://yanklio.netlify.app",
+    trailingSlash: "never",
     fonts: [
         {
             provider: fontProviders.fontsource(),
