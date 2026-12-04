@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "fonts.css";
 @import "tokens.css";
 
 @plugin "daisyui" {
@@ -62,15 +61,14 @@
 }
 
 @theme {
-    --font-mono: "JetBrains Mono", monospace;
-    --font-sans: "JetBrains Mono", monospace;
+    --font-mono: var(--font-jetbrains-mono), monospace;
+    --font-sans: var(--font-jetbrains-mono), monospace;
 }
 
 @layer base {
     html {
         font-family: var(--font-mono);
         font-size: 16px;
-        font-synthesis: weight;
         scroll-behavior: smooth;
         scroll-padding-top: var(--sticky-header-offset);
         scrollbar-width: none;

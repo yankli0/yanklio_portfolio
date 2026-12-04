@@ -1,4 +1,5 @@
 ---
+import { Font } from "astro:assets";
 import Header from "../components/header/Header.astro";
 import Footer from "../components/footer/Footer.astro";
 import { site, socialLinks } from "../config/site";
@@ -23,8 +24,7 @@ const ogImage = new URL(pageImage ?? site.defaultImage, siteUrl).href;
     <head>
         <meta charset="utf-8" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-        <link rel="preload" href="/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin />
-        <link rel="preload" href="/fonts/JetBrainsMono-Medium.woff2" as="font" type="font/woff2" crossorigin />
+        <Font cssVariable="--font-jetbrains-mono" preload />
         <meta name="viewport" content="width=device-width" />
         <meta name="generator" content={Astro.generator} />
 
