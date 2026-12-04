@@ -57,12 +57,12 @@ if (pageType === "article") {
 }
 ---
 
-<html lang="en" data-theme="garden">
+<html lang="en">
     <head>
         <meta charset="utf-8" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <Font cssVariable="--font-jetbrains-mono" preload />
-        <meta name="viewport" content="width=device-width" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="generator" content={Astro.generator} />
 
         <title>{resolvedTitle}</title>
@@ -114,7 +114,7 @@ if (pageType === "article") {
                 const isDark =
                     storedTheme === "forest" ||
                     storedTheme === "dark" ||
-                    (!["garden", "light"].includes(storedTheme) && prefersDark);
+                    (storedTheme !== "garden" && storedTheme !== "light" && prefersDark);
                 document.documentElement.dataset.theme = isDark ? "forest" : "garden";
             })();
         </script>
@@ -123,9 +123,11 @@ if (pageType === "article") {
         </script>
     </head>
     <body>
-        <a class="skip-link btn btn-primary" href="#main-content">Skip to main content</a>
-        <div class="site-shell">
-            <div class="header-slot">
+        <a class="btn btn-primary fixed top-4 left-4 z-50 -translate-y-[200%] focus:translate-y-0" href="#main-content">
+            Skip to main content
+        </a>
+        <div class="relative flex min-h-svh flex-col overflow-x-clip [container-type:inline-size]">
+            <div class="sticky top-0 z-20">
                 <Header />
                 <div class="scroll-progress" aria-hidden="true">
                     <div class="page-container scroll-progress__track">
@@ -133,44 +135,19 @@ if (pageType === "article") {
                     </div>
                 </div>
             </div>
-            <main id="main-content">
+            <main id="main-content" class="relative min-h-[75dvh] min-w-0 flex-1 px-gutter">
                 <slot />
             </main>
-            <div class="footer-slot">
-                <Footer />
-            </div>
+            <Footer />
         </div>
     </body>
 </html>
 
 <style>
-    .skip-link {
-        position: fixed;
-        top: 1rem;
-        left: 1rem;
-        z-index: 100;
-        transform: translateY(-200%);
-    }
-    .skip-link:focus {
-        transform: translateY(0);
-    }
-    .site-shell {
-        position: relative;
-        container-type: inline-size;
-        overflow-x: clip;
-        display: flex;
-        flex-direction: column;
-        min-height: 100svh;
-    }
-    .header-slot {
-        position: sticky;
-        top: 0;
-        z-index: 20;
-    }
     .scroll-progress {
         display: none;
-        padding-inline: var(--page-gutter);
-        padding-bottom: var(--space-2);
+        padding-inline: var(--spacing-gutter);
+        padding-bottom: 0.75rem;
         background: var(--color-base-100);
         pointer-events: none;
     }
@@ -200,12 +177,5 @@ if (pageType === "article") {
     }
     :global([data-scrollable="true"]) .scroll-progress {
         display: block;
-    }
-    main {
-        position: relative;
-        flex: 1;
-        min-height: 75dvh;
-        min-width: 0;
-        padding-inline: var(--page-gutter);
     }
 </style>
