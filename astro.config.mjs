@@ -7,7 +7,7 @@ import tailwindcss from "@tailwindcss/vite";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://yanklio.netlify.app",
-  integrations: [icon(), sitemap()],
-  vite: { plugins: [tailwindcss()] },
+    site: "https://yanklio.netlify.app",
+    integrations: [icon(), sitemap()],
+    vite: { plugins: [tailwindcss()] },
 });
