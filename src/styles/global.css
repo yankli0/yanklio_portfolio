@@ -1,14 +1,11 @@
 @import "tailwindcss";
-@import "tokens.css";
 @plugin "@tailwindcss/typography";
 
 @plugin "daisyui" {
     themes:
         garden --default,
         forest --prefersdark;
-    include:
-        rootcolor, svg, rootscrollgutter, properties, scrollbar, rootscrolllock, button, badge, navbar, link, footer,
-        hero, table;
+    include: rootcolor, svg, properties, button, badge, navbar, footer, hero, table;
 }
 @plugin "daisyui/theme" {
     name: "garden";
@@ -140,8 +137,7 @@
         color: var(--color-base-content);
         user-select: none;
     }
-    .heading,
-    .post-content :is(h1, h2, h3) {
+    .heading {
         font-weight: 600;
         line-height: 1.3;
         letter-spacing: -0.02em;
@@ -149,31 +145,20 @@
         overflow-wrap: anywhere;
         scroll-margin-top: var(--spacing-header-offset);
     }
-    .heading--page,
-    .post-content h1 {
+    .heading--page {
         font-size: var(--text-page);
         color: var(--color-base-content);
     }
     .heading--section,
-    .post-content h2 {
-        font-size: var(--text-section);
-        color: var(--color-info);
-        text-transform: lowercase;
-        letter-spacing: 0.01em;
-    }
-    .heading--subsection,
-    .post-content h3 {
-        font-size: var(--text-lead);
-        color: var(--color-base-content);
-    }
     .heading--label {
         font-size: var(--text-section);
         color: var(--color-info);
         text-transform: lowercase;
         letter-spacing: 0.01em;
     }
-    .post-content :is(h1, h2, h3) {
-        margin-block: 2.5rem 1rem;
+    .heading--subsection {
+        font-size: var(--text-lead);
+        color: var(--color-base-content);
     }
 }
 
@@ -182,8 +167,6 @@
     font-weight: 400;
     text-transform: lowercase;
     letter-spacing: 0.01em;
-    border: 0;
-    box-shadow: none;
     & svg {
         width: 1.05rem;
         height: 1.05rem;

@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Guidance for any coding assistant working on this Astro portfolio.
+Guidance for any coding assistant working on this Astro 6 portfolio.
 
 ## Project commands
 
@@ -10,7 +10,7 @@ Use mise for every project command. `mise.toml` pins Node; npm ships with that r
 - `mise run build`: production build in `dist/`.
 - `mise run preview`: preview the production build.
 - `mise run check`: Astro and strict TypeScript checks.
-- `mise run format` / `mise run format:check`: Astro and CSS formatting.
+- `mise run format` / `mise run format:check`: Prettier formatting for Astro, CSS, TypeScript, and `astro.config.mjs`.
 - `mise run validate`: formatting, build, types, and `git diff --check`.
 - Package maintenance: `mise exec -- npm install <package>`.
 
@@ -22,55 +22,54 @@ Read [skills/daisyui/SKILL.md](skills/daisyui/SKILL.md) before daisyUI UI work. 
 
 ## Structure and conventions
 
-- `src/pages/`: About, Notes, articles, RSS, robots, and 404.
+- `src/pages/`: Home, **Notes** (`/blog`), **Note** detail pages, RSS, robots, and 404.
 - `src/components/`: reusable Astro components; header and footer have their own folders.
-- `src/layouts/`: base metadata/shell and Markdown article layout.
-- `src/config/site.ts`: shared copy, navigation, social links, and fallback image.
-- `src/blog/`, `src/content.config.ts`, `src/data/blog.ts`: Markdown, schema, typed date-sorted access.
-- `src/styles/global.css`: Tailwind/daisyUI configuration, Garden and Forest themes, global behavior.
-- `src/styles/tokens.css`: shared layout, spacing, and typography decisions.
-- `src/scripts/theme.ts`: interactive theme behavior.
+- `src/layouts/`: base metadata/shell (`BaseLayout.astro`) and Markdown **Note** layout (`MarkdownPostLayout.astro`).
+- `src/config/site.ts`: shared copy, navigation, social links, toolbox groups, and optional fallback image.
+- `src/blog/`, `src/content.config.ts`, `src/data/blog.ts`: Markdown **Notes**, `astro:assets`-validated schema, typed date-sorted access.
+- `src/styles/global.css`: Tailwind 4 `@theme` tokens, `@tailwindcss/typography`, daisyUI 5 plugin configuration, **Garden** and **Forest** themes, `@layer base`/`@layer components`, and shared `@utility` rules.
+- `src/scripts/ui.ts`: interactive theme toggling and segmented scroll-progress indicator.
 
-Use imports first in Astro frontmatter, explicit types, destructured props, relative local imports, and four-space template indentation. Let Prettier wrap Astro and CSS. Preserve semantic headings, accessible control names, and `aria-current="page"`; decorative icons use `aria-hidden="true"`.
+Use imports first in Astro frontmatter, explicit types, destructured props, relative local imports, and four-space template indentation. Let Prettier wrap Astro, CSS, TypeScript, and `astro.config.mjs`. Preserve semantic headings, accessible control names, and `aria-current="page"`; decorative icons use `aria-hidden="true"`.
 
 ## Design system
 
-- Use daisyUI 5 components with Tailwind 4. Prefer `btn`, `navbar`, `menu`, `card`, `badge`, and `table` over custom imitations.
-- Garden is the light theme, with warm paper surfaces; Forest is dark. Both use orange as primary with a dark primary-content foreground. Keep theme corner radii at `0.125rem` (2px), including buttons, badges, and cards.
-- Use semantic daisyUI color roles and matching content colors. Keep raw theme overrides in global.css. Use shared rule and pressed-shadow tokens for the retro treatment rather than reintroducing a separate Gruvbox palette or paper-button system.
-- Prefer plain links for navigation and content destinations; reserve buttons with the shared offset-shadow pressed effect for actions. Avoid decorative slogans and redundant calls to action.
-- Keep a retro magazine feel: a compact masthead, joined navigation tabs, ruled sections, and restrained orange blocks; no Bento card grids. Navigation tabs are real page links with aria-current, not ARIA tab panels. Use scoped CSS for component-specific layout, not duplicated component styling.
-- Keep the sticky masthead in `BaseLayout.astro`. Use horizontal heading rules without a decorative vertical side line. Preserve anchor scroll clearance and narrow-screen gutters.
-- Use `PageHeader.astro` for page titles and `SectionHeader.astro` for section/subsection headings. Shared heading styles in global.css also cover Markdown headings; avoid page-specific heading typography.
-- Check existing tokens before adding repeated dimensions. Unique ASCII-art sizing may remain local.
-- Use `700px` for the primary mobile breakpoint and `420px` only where narrow-phone layout requires it. Avoid horizontal overflow; mobile controls should use available width.
+- Use daisyUI 5 components with Tailwind 4 utilities and `@theme` tokens. Prefer `btn`, `navbar`, `badge`, `hero`, `table`, and `footer` over custom imitations; reserve scoped `<style>` blocks strictly for bespoke primitives (the segmented scroll progress indicator and local ASCII cat sizing).
+- **Garden** is the light theme (warm paper surfaces); **Forest** is dark (dark charcoal surfaces). Both keep theme corner radii at `0.125rem` (2px) and `--depth: 0; --noise: 0;`.
+- Use strictly classical daisyUI 5 semantic color tokens per [docs/adr/0001-daisyui-classical-color-slots.md](docs/adr/0001-daisyui-classical-color-slots.md): `primary` (amber highlight/hover), `secondary` (sage links, navigation, theme toggle), `accent` (terracotta metadata, tags, table headers, footer), `info` (teal section headings and focus rings), and `error` (brick-red **Note** marker `→`, switching to `primary-content` on `primary` hover), with matching `neutral`, `success`, and `warning` definitions. Do not introduce custom `--color-*` tokens.
+- Prefer plain links (`link`) for navigation and content destinations; reserve `btn` for actions. Keep the flat terminal-minimalist editorial style without decorative slogans, Bento card grids, or redundant calls to action.
+- Keep the sticky header and segmented scroll progress bar in `BaseLayout.astro` (paired with hidden native scrollbars). Preserve anchor scroll clearance and narrow-screen gutters.
+- Use `PageHeader.astro` for visible **Note** detail titles (`<h1>`), visually hidden `sr-only` `<h1>` headings on Home, **Notes**, and 404, and `SectionHeader.astro` for section/subsection headings. Style **Note** Markdown prose via `@tailwindcss/typography` (`prose`).
+- Serve JetBrains Mono (weights 400, 500, 600, 700) via Astro 6's built-in Fonts API (`fontProviders.fontsource()`) and `<Font />`; do not reintroduce `font-synthesis: weight` or hardcoded `html { font-size: 16px; }`.
+- Use `700px` for the primary mobile breakpoint and `420px` only where narrow-phone layout requires it. Avoid horizontal overflow.
 
 ## Preserved product decisions
 
 - Keep the ASCII cat and existing site content.
-- Keep both disabled `???` Notes destinations until replacements are requested.
-- Keep optional post images and the fallback social image.
+- Keep both disabled `???` **Notes** destinations (with distinct accessible names) until replacements are requested.
+- Keep optional **Note** images (`astro:assets` `image()`) and optional fallback social image support without emitting 404 image URLs.
 - Keep the visible footer version as authored text.
-- Article headers use the same flat presentation as Notes previews, without an Open button. Align article body text with the header.
+- **Note** detail headers share the flat presentation of **Notes** list entries without an Open button, aligned with the **Note** body.
+- Stay a pure MPA (no `<ClientRouter />` View Transitions).
 
 ## Content, metadata, and theme behavior
 
-Published posts match `src/blog/**/[^_]*.md`. Schema fields are `title`, `pubDate`, `description`, `author`, optional `image`, and `tags`. Use `getBlogPosts()` for typed, date-sorted entries; dynamic paths use `post.id`; render via `await render(post)`.
+Published **Notes** match `src/blog/**/[^_]*.md`. Schema fields are `title`, `pubDate`, `description`, `author`, optional `image` (`astro:assets` `image()`), and `tags`. Use `getBlogPosts()` for typed, date-sorted entries; dynamic paths use `post.id`; render via `await render(post)`.
 
-Use `isNavigationItemActive()` rather than duplicating pathname logic. `astro.config.mjs` owns the canonical site URL; derive URLs from `Astro.site` or route context `site`. `BaseLayout.astro` owns canonical, Open Graph, Twitter, and JSON-LD metadata. Article layouts pass `pageType="article"` and optional images. Do not advertise nonfunctional search structured data.
+Use `isNavigationItemActive()` rather than duplicating pathname logic. `astro.config.mjs` owns the canonical site URL and `trailingSlash: "never"`; derive URLs from `Astro.site` or route context `site` without trailing slashes. `BaseLayout.astro` owns canonical, RSS autodiscovery, Open Graph, Twitter, and JSON-LD metadata (including `BlogPosting` when `pageType="article"`). Do not advertise nonfunctional search structured data.
 
-Apply stored/system theme before paint. Keep the inline initializer and theme script consistent, including migration of legacy `light`/`dark` preferences. Theme controls must report the current state accessibly.
+Do not hardcode `data-theme` on `<html>` so daisyUI's `forest --prefersdark` works when JavaScript is disabled. Apply stored/system theme before paint via the inline initializer and keep `src/scripts/ui.ts` consistent, including migration of legacy `light`/`dark` preferences. Theme controls must report `aria-pressed` accessibly.
 
 ## Verification and workflow
 
 - Run `mise run validate` before handoff.
-- Visually check About, Notes, an article, and 404 at desktop and mobile widths when shared UI changes.
-- Check horizontal overflow, keyboard focus, navigation state, mobile navigation tabs, disabled controls, both themes, persistence, and footer spacing.
+- Visually check Home, **Notes**, a **Note** detail page, and 404 at desktop and mobile widths (`<= 700px`, `<= 420px`) when shared UI changes.
+- Check horizontal overflow, keyboard focus, hover contrast, navigation state, disabled controls, both **Garden** and **Forest** themes (including no-JS dark mode), persistence, and footer spacing.
 - Inspect generated RSS, robots, and metadata when URL/metadata behavior changes.
 - Remove temporary screenshots, scripts, and logs from the repository.
 - Preserve unrelated dirty-worktree changes. Stage only the intended files.
 - Clarify ambiguous broad design work before editing. Keep visual revisions uncommitted until the user explicitly approves the design. Once approved, use separate meaningful commits for independent changes.
-- Use the user-requested branch name (`ui-refresh` for this migration); otherwise use a separate `codex/` branch.
+- Use the user-requested branch name; otherwise use a separate `codex/` branch.
 
 ## Agent skills
 

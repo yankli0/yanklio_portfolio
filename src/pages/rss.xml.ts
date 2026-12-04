@@ -19,5 +19,6 @@ export const GET: APIRoute = async ({ site: siteUrl }) => {
         })),
         site: siteUrl,
         title: `${site.name} | Notes`,
+        trailingSlash: false,
     });
 };
