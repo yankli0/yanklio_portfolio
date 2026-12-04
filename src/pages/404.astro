@@ -3,38 +3,17 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
 <BaseLayout pageTitle="Not found">
-    <section class="hero page-container not-found" aria-labelledby="not-found-title">
-        <div class="hero-content error-content">
-            <p class="error-code text-error" aria-hidden="true">404</p>
+    <section class="hero page-container min-h-[68svh] py-13" aria-labelledby="not-found-title">
+        <div class="hero-content flex-col gap-5 p-0 text-center">
+            <p
+                class="text-[clamp(3.5rem,10vw,6rem)] leading-none font-medium tracking-[-0.06em] text-error"
+                aria-hidden="true"
+            >
+                404
+            </p>
             <h1 id="not-found-title" class="sr-only">Page not found</h1>
-            <p class="error-message">The page may have moved, or it never existed.</p>
-            <a class="link back-home" href="/"><span aria-hidden="true">←</span> back home</a>
+            <p class="max-w-[30rem] leading-body">The page may have moved, or it never existed.</p>
+            <a class="link text-small lowercase" href="/"><span aria-hidden="true">←</span> back home</a>
         </div>
     </section>
 </BaseLayout>
-<style>
-    .not-found {
-        min-height: 68svh;
-        padding-block: var(--space-8);
-    }
-    .error-content {
-        flex-direction: column;
-        text-align: center;
-        gap: var(--space-4);
-        padding: 0;
-    }
-    .error-code {
-        font-size: clamp(3.5rem, 10vw, 6rem);
-        font-weight: 500;
-        letter-spacing: -0.06em;
-        line-height: 1;
-    }
-    .error-message {
-        max-width: 30rem;
-        line-height: var(--leading-body);
-    }
-    .back-home {
-        font-size: var(--text-small);
-        text-transform: lowercase;
-    }
-</style>

@@ -2,10 +2,12 @@
 import type { BlogPost } from "../data/blog";
 import BlogTag from "./BlogTag.astro";
 import PageHeader from "./PageHeader.astro";
+
 interface Props {
     isDetail?: boolean;
     post: BlogPost;
 }
+
 const { post, isDetail = false } = Astro.props;
 const href = `/blog/${post.id}`;
 const longDate = post.data.pubDate.toLocaleDateString("en-US", {
@@ -19,15 +21,24 @@ const titleId = `note-${post.id.replace(/[^a-zA-Z0-9_-]/g, "-")}-title`;
 const readLabel = `Read ${post.data.title}`;
 ---
 
-<Root class="note-header" aria-labelledby={titleId}>
-    <div class="note-header__body">
+<Root aria-labelledby={titleId}>
+    <div class="flex flex-col gap-2">
         {
             isDetail ? (
                 <PageHeader id={titleId} title={post.data.title} />
             ) : (
-                <h2 class="note-header__title">
-                    <a class="note-title-link" href={href}>
-                        <span class="note-title-link__arrow" aria-hidden="true">
+                <h2
+                    id={titleId}
+                    class="m-0 text-card leading-[1.3] font-medium tracking-[-0.02em] [overflow-wrap:anywhere]"
+                >
+                    <a
+                        class="group -ml-[0.4rem] inline-flex items-baseline gap-2 rounded-field px-[0.4rem] py-[0.15rem] text-base-content no-underline transition-colors duration-150 hover:bg-primary hover:text-primary-content focus-visible:bg-primary focus-visible:text-primary-content"
+                        href={href}
+                    >
+                        <span
+                            class="flex-none text-error group-hover:text-primary-content group-focus-visible:text-primary-content"
+                            aria-hidden="true"
+                        >
                             →
                         </span>
                         <span>{post.data.title}</span>
@@ -35,13 +46,13 @@ const readLabel = `Read ${post.data.title}`;
                 </h2>
             )
         }
-        <div class="note-header__meta">
+        <div class="text-small text-accent lowercase">
             <time datetime={post.data.pubDate.toISOString()}>{longDate}</time>
         </div>
-        <div class="note-header__panel">
-            <p class="note-header__summary">{post.data.description}</p>
-            <div class="note-header__footer">
-                <ul class="note-header__tags" aria-label="Tags">
+        <div class="mt-3 flex flex-col gap-4">
+            <p class="m-0 leading-body text-base-content">{post.data.description}</p>
+            <div class="flex flex-wrap items-center justify-between gap-4 max-[420px]:flex-col max-[420px]:items-start">
+                <ul class="flex flex-wrap gap-2" aria-label="Tags">
                     {
                         post.data.tags.map((tag) => (
                             <li>
@@ -52,7 +63,7 @@ const readLabel = `Read ${post.data.title}`;
                 </ul>
                 {
                     !isDetail && (
-                        <a class="link note-read-link" href={href} aria-label={readLabel}>
+                        <a class="link text-small lowercase" href={href} aria-label={readLabel}>
                             read note <span aria-hidden="true">→</span>
                         </a>
                     )
@@ -61,82 +72,3 @@ const readLabel = `Read ${post.data.title}`;
         </div>
     </div>
 </Root>
-<style>
-    .note-header__body {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-1);
-    }
-    .note-header__title {
-        font-size: var(--text-card-title);
-        font-weight: 500;
-        letter-spacing: -0.02em;
-        line-height: 1.3;
-        margin: 0;
-        overflow-wrap: anywhere;
-    }
-    .note-title-link {
-        display: inline-flex;
-        align-items: baseline;
-        gap: var(--space-1);
-        padding: 0.15rem 0.4rem;
-        margin-left: -0.4rem;
-        border-radius: var(--radius-field);
-        color: var(--color-base-content);
-        text-decoration: none;
-        transition:
-            background-color 140ms ease,
-            color 140ms ease;
-    }
-    .note-title-link__arrow {
-        color: var(--color-error);
-        flex: none;
-    }
-    .note-title-link:hover,
-    .note-title-link:focus-visible {
-        background: var(--color-primary);
-        color: var(--color-primary-content);
-    }
-    .note-title-link:hover .note-title-link__arrow,
-    .note-title-link:focus-visible .note-title-link__arrow {
-        color: var(--color-error);
-    }
-    .note-header__meta {
-        color: var(--color-accent);
-        font-size: var(--text-small);
-        text-transform: lowercase;
-    }
-    .note-header__panel {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-3);
-        margin-top: var(--space-2);
-    }
-    .note-header__summary {
-        color: var(--color-base-content);
-        line-height: var(--leading-body);
-        margin: 0;
-    }
-    .note-header__footer {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: var(--space-3);
-    }
-    .note-header__tags {
-        display: flex;
-        flex-wrap: wrap;
-        gap: var(--space-1);
-    }
-    .note-read-link {
-        font-size: var(--text-small);
-        text-transform: lowercase;
-    }
-    @media (max-width: 420px) {
-        .note-header__footer {
-            align-items: flex-start;
-            flex-direction: column;
-        }
-    }
-</style>
