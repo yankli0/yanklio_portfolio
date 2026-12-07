@@ -1,4 +1,5 @@
 ---
+import { Icon } from "astro-icon/components";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
@@ -13,7 +14,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             </p>
             <h1 id="not-found-title" class="sr-only">Page not found</h1>
             <p class="max-w-[30rem] leading-body">The page may have moved, or it never existed.</p>
-            <a class="link text-small lowercase" href="/"><span aria-hidden="true">←</span> back home</a>
+            <a class="link inline-flex items-center gap-1 text-small lowercase" href="/">
+                <Icon name="ic:baseline-arrow-back" class="size-[0.95em] shrink-0" aria-hidden="true" />
+                <span>back home</span>
+            </a>
         </div>
     </section>
 </BaseLayout>

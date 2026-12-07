@@ -1,4 +1,5 @@
 ---
+import { Icon } from "astro-icon/components";
 import BaseLayout from "./BaseLayout.astro";
 import NoteHeader from "../components/NoteHeader.astro";
 import type { BlogPost } from "../data/blog";
@@ -20,12 +21,13 @@ const { title, description, image, pubDate, author } = post.data;
     author={author}
 >
     <div class="page-container page-top">
-        <a class="link mb-6 inline-block text-small lowercase" href="/blog">
-            <span aria-hidden="true">←</span> all notes
+        <a class="link mb-6 inline-flex items-center gap-1 text-small lowercase" href="/blog">
+            <Icon name="ic:baseline-arrow-back" class="size-[0.95em] shrink-0" aria-hidden="true" />
+            <span>all notes</span>
         </a>
         <NoteHeader post={post} isDetail />
         <article
-            class="prose mt-8 max-w-none [overflow-wrap:anywhere] text-body leading-[1.9] text-base-content prose-headings:mt-10 prose-headings:mb-4 prose-headings:scroll-mt-header-offset prose-headings:leading-[1.3] prose-headings:font-semibold prose-headings:tracking-[-0.02em] prose-h1:text-page prose-h1:text-base-content prose-h2:text-section prose-h2:tracking-[0.01em] prose-h2:text-info prose-h2:lowercase prose-h3:text-lead prose-h3:text-base-content prose-p:text-body prose-p:leading-[1.9] prose-p:text-base-content prose-a:rounded-field prose-a:text-secondary prose-a:underline prose-a:decoration-secondary/50 prose-a:underline-offset-[0.28em] prose-a:transition-colors prose-a:duration-150 hover:prose-a:bg-primary hover:prose-a:text-primary-content hover:prose-a:decoration-transparent prose-blockquote:rounded-box prose-blockquote:border-l-2 prose-blockquote:border-primary prose-blockquote:bg-base-200 prose-blockquote:px-5 prose-blockquote:py-4 prose-blockquote:text-base-content prose-blockquote:not-italic prose-strong:text-base-content prose-code:rounded-field prose-code:bg-base-200 prose-code:px-[0.35em] prose-code:py-[0.15em] prose-code:text-[0.9em] prose-code:font-normal prose-code:text-base-content prose-code:before:content-none prose-code:after:content-none prose-pre:rounded-box prose-pre:bg-base-200 prose-pre:p-5 prose-pre:text-base-content prose-li:marker:text-accent prose-em:text-base-content"
+            class="prose mt-8 max-w-none [overflow-wrap:anywhere] text-body leading-[1.9] text-base-content prose-headings:mt-10 prose-headings:mb-4 prose-headings:scroll-mt-header-offset prose-headings:leading-[1.3] prose-headings:font-semibold prose-headings:tracking-[-0.02em] prose-h1:text-page prose-h1:text-base-content prose-h2:text-section prose-h2:tracking-[0.01em] prose-h2:text-info prose-h2:lowercase prose-h3:text-lead prose-h3:text-base-content prose-p:text-justify prose-p:text-body prose-p:leading-[1.9] prose-p:text-base-content prose-a:rounded-field prose-a:text-secondary prose-a:underline prose-a:decoration-secondary/50 prose-a:underline-offset-[0.28em] prose-a:transition-colors prose-a:duration-150 hover:prose-a:bg-primary hover:prose-a:text-primary-content hover:prose-a:decoration-transparent prose-blockquote:rounded-box prose-blockquote:border-l-2 prose-blockquote:border-primary prose-blockquote:bg-base-200 prose-blockquote:px-5 prose-blockquote:py-4 prose-blockquote:text-base-content prose-blockquote:not-italic prose-strong:text-base-content prose-code:rounded-field prose-code:bg-base-200 prose-code:px-[0.35em] prose-code:py-[0.15em] prose-code:text-[0.9em] prose-code:font-normal prose-code:text-base-content prose-code:before:content-none prose-code:after:content-none prose-pre:rounded-box prose-pre:bg-base-200 prose-pre:p-5 prose-pre:text-base-content prose-li:marker:text-accent prose-em:text-base-content"
         >
             <slot />
         </article>

@@ -1,8 +1,20 @@
 ---
+import { Icon } from "astro-icon/components";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import BlogTag from "../components/BlogTag.astro";
 import CatArt from "../components/CatArt.astro";
 import SectionHeader from "../components/SectionHeader.astro";
 import { socialLinks, toolboxGroups } from "../config/site";
+import { getBlogPosts } from "../data/blog";
+
+const [latestPost] = await getBlogPosts();
+const formatShortDate = (date: Date) =>
+    date.toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+        timeZone: "UTC",
+    });
 ---
 
 <BaseLayout
@@ -10,64 +22,94 @@ import { socialLinks, toolboxGroups } from "../config/site";
 >
     <div class="page-container page-top">
         <h1 id="intro-title" class="sr-only">Home</h1>
+
         <section
-            class="grid grid-cols-1 items-center gap-6 min-[701px]:grid-cols-[minmax(0,0.9fr)_minmax(0,1.35fr)] min-[701px]:gap-8"
+            class="grid grid-cols-1 items-center gap-8 min-[701px]:grid-cols-[minmax(0,0.95fr)_minmax(0,1.25fr)]"
             aria-labelledby="intro-title"
         >
-            <div class="min-w-0 space-y-5 [&_p]:max-w-[34rem] [&_p]:leading-body">
-                <p>Hi, I’m Yaroslav, a full-stack developer based in Poznań, Poland.</p>
-                <p>
-                    I like interesting technical products and the systems behind them. Most of my experience is in the
-                    JavaScript ecosystem, working across frontend and backend. I’m open to remote work.
+            <div class="flex min-w-0 flex-col gap-5">
+                <p class="m-0 text-page leading-[1.25] font-semibold tracking-[-0.02em] text-base-content">
+                    Hi, I’m Yaroslav
                 </p>
+                <p class="m-0 text-justify leading-body text-base-content">
+                    Full-stack developer with a broad curiosity for all things tech. Mostly focused on the web, AI
+                    integrations, and developer tooling, with a Master’s in Artificial Intelligence. Open to remote
+                    roles or relocation
+                </p>
+                <ul class="m-0 flex list-none flex-wrap items-center gap-5 p-0 pt-1" aria-label="Social profiles">
+                    {
+                        socialLinks.map(({ href, label }) => (
+                            <li>
+                                <a
+                                    class="link inline-flex items-center gap-1 text-small lowercase"
+                                    href={href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label={`${label} (opens in a new tab)`}
+                                >
+                                    <span>{label}</span>
+                                    <Icon
+                                        name="ic:baseline-north-east"
+                                        class="size-[0.95em] shrink-0"
+                                        aria-hidden="true"
+                                    />
+                                </a>
+                            </li>
+                        ))
+                    }
+                </ul>
             </div>
+
             <div
-                class="flex min-w-0 items-center justify-center overflow-hidden py-3 [container-type:inline-size] min-[701px]:py-0"
+                class="flex min-w-0 flex-col justify-between rounded-box border border-base-300 bg-base-200/50"
+                data-cat-stage
             >
-                <CatArt />
+                <div
+                    class="flex flex-1 items-center justify-center overflow-hidden px-3 py-6 [container-type:inline-size]"
+                >
+                    <CatArt />
+                </div>
+                <div
+                    class="flex items-center justify-between gap-3 border-t border-base-300 px-3.5 py-2 text-small lowercase"
+                >
+                    <span class="truncate text-accent" data-cat-mood aria-live="polite">tinkering...</span>
+                    <button
+                        class="btn btn-ghost btn-xs text-secondary hover:bg-primary hover:text-primary-content"
+                        type="button"
+                        data-cat-pet
+                    >
+                        pet
+                    </button>
+                </div>
             </div>
         </section>
-        <section
-            class="mt-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-4 rounded-box bg-base-200 px-5 py-4"
-            aria-labelledby="contact-title"
-        >
-            <SectionHeader id="contact-title" title="Get in touch" compact />
-            <ul class="m-0 flex flex-wrap items-center gap-5" aria-label="Social profiles">
-                {
-                    socialLinks.map(({ href, label }) => (
-                        <li>
-                            <a
-                                class="link text-small lowercase"
-                                href={href}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label={`${label} (opens in a new tab)`}
-                            >
-                                {label}
-                            </a>
-                        </li>
-                    ))
-                }
-            </ul>
-        </section>
+
         <section class="mt-13" aria-labelledby="toolbox-title">
             <SectionHeader id="toolbox-title" title="Toolbox" />
-            <div class="mt-4 overflow-x-auto">
-                <table class="table table-fixed border-0 [&_tr]:border-0">
+            <div class="mt-4 overflow-x-auto border-t border-base-300">
+                <table class="table table-fixed border-0 [&_tr]:border-b [&_tr]:border-base-300">
                     <caption class="sr-only">Technologies and tools I work with</caption>
-                    <colgroup><col class="w-[8.5rem] min-[701px]:w-[10.5rem]" /><col /></colgroup>
+                    <colgroup><col class="w-[8rem] min-[701px]:w-[10.5rem]" /><col /></colgroup>
                     <tbody>
                         {
                             toolboxGroups.map(({ label, tools }) => (
                                 <tr>
                                     <th
                                         scope="row"
-                                        class="w-[8.5rem] border-0 bg-transparent py-3 pr-3 pl-0 align-top text-small font-medium text-accent lowercase min-[701px]:w-[10.5rem] min-[701px]:pr-5"
+                                        class="w-[8rem] border-0 bg-transparent py-3.5 pr-3 pl-0 align-top text-small font-medium text-accent lowercase min-[701px]:w-[10.5rem] min-[701px]:pr-5"
                                     >
                                         {label}
                                     </th>
-                                    <td class="border-0 px-0 py-3 text-body leading-[1.7] text-base-content">
-                                        {tools}
+                                    <td class="border-0 px-0 py-3.5">
+                                        <ul class="m-0 flex list-none flex-wrap gap-1.5 p-0">
+                                            {tools.map((tool) => (
+                                                <li>
+                                                    <span class="badge badge-soft badge-sm h-auto border-0 bg-base-200 px-2 py-0.5 text-small font-normal text-base-content transition-colors duration-150 hover:bg-primary hover:text-primary-content">
+                                                        {tool}
+                                                    </span>
+                                                </li>
+                                            ))}
+                                        </ul>
                                     </td>
                                 </tr>
                             ))
@@ -76,5 +118,52 @@ import { socialLinks, toolboxGroups } from "../config/site";
                 </table>
             </div>
         </section>
+
+        {
+            latestPost && (
+                <section class="mt-13" aria-labelledby="latest-note-title">
+                    <div class="flex flex-wrap items-baseline justify-between gap-4">
+                        <SectionHeader id="latest-note-title" title="Latest note" />
+                        <a class="link inline-flex items-center gap-1 text-small lowercase" href="/blog">
+                            <span>all notes</span>
+                            <Icon name="ic:baseline-arrow-forward" class="size-[0.95em] shrink-0" aria-hidden="true" />
+                        </a>
+                    </div>
+                    <article class="mt-4 border-t border-base-300 pt-5">
+                        <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                            <a
+                                class="link -ml-[0.25rem] inline-flex items-center gap-1.5 px-[0.25rem] py-[0.1rem] text-lead font-medium tracking-[-0.02em]"
+                                href={`/blog/${latestPost.id}`}
+                            >
+                                <span>{latestPost.data.title}</span>
+                                <Icon
+                                    name="ic:baseline-arrow-forward"
+                                    class="size-[0.9em] shrink-0"
+                                    aria-hidden="true"
+                                />
+                            </a>
+                            <time
+                                class="text-small text-accent lowercase tabular-nums"
+                                datetime={latestPost.data.pubDate.toISOString()}
+                            >
+                                {formatShortDate(latestPost.data.pubDate)}
+                            </time>
+                        </div>
+                        <p class="mt-2 mb-0 text-justify leading-body text-base-content/85">
+                            {latestPost.data.description}
+                        </p>
+                        {latestPost.data.tags.length > 0 && (
+                            <ul class="mt-3 flex list-none flex-wrap gap-2 p-0" aria-label="Tags">
+                                {latestPost.data.tags.map((tag) => (
+                                    <li>
+                                        <BlogTag text={tag} />
+                                    </li>
+                                ))}
+                            </ul>
+                        )}
+                    </article>
+                </section>
+            )
+        }
     </div>
 </BaseLayout>

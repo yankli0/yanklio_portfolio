@@ -40,10 +40,55 @@ function setupTheme() {
         }
     });
 
+    document.addEventListener("keydown", (event) => {
+        if (event.key !== "t" || event.metaKey || event.ctrlKey || event.altKey) return;
+        const target = event.target;
+        if (
+            target instanceof HTMLElement &&
+            (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName))
+        ) {
+            return;
+        }
+        applyTheme(isDark() ? "garden" : "forest", true);
+    });
+
     window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => applyTheme(preferredTheme()));
 
     window.addEventListener("storage", (event) => {
         if (event.key === themeStorageKey || event.key === null) applyTheme(preferredTheme());
+    });
+}
+
+function setupCatStage() {
+    const stage = document.querySelector<HTMLElement>("[data-cat-stage]");
+    const button = stage?.querySelector<HTMLButtonElement>("[data-cat-pet]");
+    const mood = stage?.querySelector<HTMLElement>("[data-cat-mood]");
+    if (!stage || !button || !mood) return;
+
+    const moods = [
+        "percolating...",
+        "synthesizing...",
+        "crunching...",
+        "brewing...",
+        "pondering...",
+        "compiling...",
+        "refactoring...",
+        "architecting...",
+        "debugging...",
+        "accomplishing...",
+        "wrangling...",
+        "shipping...",
+        "tinkering...",
+    ] as const;
+
+    let current = Math.floor(Math.random() * moods.length);
+    mood.textContent = moods[current];
+
+    button.addEventListener("click", () => {
+        let next = Math.floor(Math.random() * (moods.length - 1));
+        if (next >= current) next += 1;
+        current = next;
+        mood.textContent = moods[current];
     });
 }
 
@@ -91,4 +136,5 @@ function setupScrollIndicators() {
 }
 
 setupTheme();
+setupCatStage();
 setupScrollIndicators();
