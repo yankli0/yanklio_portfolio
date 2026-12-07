@@ -2,28 +2,10 @@
 import { site } from "../config/site";
 ---
 
-<a href="/" class="logo" aria-label={`${site.name} — home`}>{site.name}</a>
-<style>
-    .logo {
-        display: inline-flex;
-        align-items: center;
-        height: 2rem;
-        padding-inline: 0.75rem;
-        border-radius: var(--radius-field);
-        background: var(--color-base-200);
-        color: var(--color-base-content);
-        font-size: var(--text-small);
-        font-weight: 500;
-        line-height: 1;
-        letter-spacing: -0.01em;
-        text-decoration: none;
-        text-transform: lowercase;
-        transition:
-            background-color 140ms ease,
-            color 140ms ease;
-    }
-    .logo:hover {
-        background: var(--color-primary);
-        color: var(--color-primary-content);
-    }
-</style>
+<a
+    href="/"
+    class="inline-flex h-8 items-center rounded-field bg-base-200 px-3 text-small leading-none font-medium tracking-[-0.01em] text-base-content lowercase no-underline transition-colors duration-150 hover:bg-primary hover:text-primary-content"
+    aria-label={`${site.name} — home`}
+>
+    {site.name}
+</a>

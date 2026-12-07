@@ -1,69 +1,107 @@
 ---
+import type { ImageMetadata } from "astro";
+import { Font } from "astro:assets";
 import Header from "../components/header/Header.astro";
 import Footer from "../components/footer/Footer.astro";
 import { site, socialLinks } from "../config/site";
 import "../styles/global.css";
 
 interface Props {
+    author?: string;
     pageDescription?: string;
-    pageImage?: string;
+    pageImage?: ImageMetadata | string;
     pageTitle?: string;
     pageType?: "article" | "website";
+    pubDate?: Date;
 }
 
-const { pageTitle = "", pageDescription, pageImage, pageType = "website" } = Astro.props;
+const { author, pageTitle = "", pageDescription, pageImage, pageType = "website", pubDate } = Astro.props;
 const description = pageDescription ?? site.description;
 const resolvedTitle = pageTitle ? `${pageTitle} | ${site.name}` : site.name;
 const siteUrl = Astro.site ?? new URL(Astro.url.origin);
-const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
-const ogImage = new URL(pageImage ?? site.defaultImage, siteUrl).href;
+const canonicalPathname = Astro.url.pathname === "/" ? "/" : Astro.url.pathname.replace(/\/+$/, "");
+const canonicalUrl = new URL(canonicalPathname, siteUrl).href;
+const rssUrl = new URL("/rss.xml", siteUrl).href;
+const rawImage = typeof pageImage === "string" ? pageImage : (pageImage?.src ?? site.defaultImage);
+const ogImage = rawImage ? new URL(rawImage, siteUrl).href : undefined;
+
+const structuredDataGraph: Record<string, unknown>[] = [
+    {
+        "@type": "WebSite",
+        name: site.name,
+        url: siteUrl.href,
+    },
+    {
+        "@type": "Person",
+        name: site.name,
+        url: siteUrl.href,
+        sameAs: socialLinks.map(({ href }) => href),
+    },
+];
+
+if (pageType === "article") {
+    structuredDataGraph.push({
+        "@type": "BlogPosting",
+        headline: pageTitle || site.name,
+        description,
+        url: canonicalUrl,
+        mainEntityOfPage: canonicalUrl,
+        author: {
+            "@type": "Person",
+            name: author ?? site.name,
+            url: siteUrl.href,
+        },
+        ...(pubDate ? { datePublished: pubDate.toISOString() } : {}),
+        ...(ogImage ? { image: ogImage } : {}),
+    });
+}
 ---
 
-<html lang="en" data-theme="garden">
+<html lang="en">
     <head>
         <meta charset="utf-8" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-        <link rel="preload" href="/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin />
-        <link rel="preload" href="/fonts/JetBrainsMono-Medium.woff2" as="font" type="font/woff2" crossorigin />
-        <meta name="viewport" content="width=device-width" />
+        <Font cssVariable="--font-jetbrains-mono" preload />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="generator" content={Astro.generator} />
 
         <title>{resolvedTitle}</title>
         <meta name="description" content={description} />
         <link rel="canonical" href={canonicalUrl} />
+        <link rel="alternate" type="application/rss+xml" title={`${site.name} | Notes`} href={rssUrl} />
 
         <meta property="og:type" content={pageType} />
         <meta property="og:url" content={canonicalUrl} />
         <meta property="og:title" content={resolvedTitle} />
         <meta property="og:description" content={description} />
         <meta property="og:site_name" content={site.name} />
-        <meta property="og:image" content={ogImage} />
-        <meta property="og:image:alt" content={`${resolvedTitle} preview`} />
+        {
+            ogImage && (
+                <>
+                    <meta property="og:image" content={ogImage} />
+                    <meta property="og:image:alt" content={`${resolvedTitle} preview`} />
+                </>
+            )
+        }
 
-        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
         <meta name="twitter:title" content={resolvedTitle} />
         <meta name="twitter:description" content={description} />
-        <meta name="twitter:image" content={ogImage} />
-        <meta name="twitter:image:alt" content={`${resolvedTitle} preview`} />
+        {
+            ogImage && (
+                <>
+                    <meta name="twitter:image" content={ogImage} />
+                    <meta name="twitter:image:alt" content={`${resolvedTitle} preview`} />
+                </>
+            )
+        }
 
         <script
             is:inline
             type="application/ld+json"
             set:html={JSON.stringify({
                 "@context": "https://schema.org",
-                "@graph": [
-                    {
-                        "@type": "WebSite",
-                        name: site.name,
-                        url: siteUrl.href,
-                    },
-                    {
-                        "@type": "Person",
-                        name: site.name,
-                        url: siteUrl.href,
-                        sameAs: socialLinks.map(({ href }) => href),
-                    },
-                ],
+                "@graph": structuredDataGraph,
             })}
         />
         <script is:inline>
@@ -76,7 +114,7 @@ const ogImage = new URL(pageImage ?? site.defaultImage, siteUrl).href;
                 const isDark =
                     storedTheme === "forest" ||
                     storedTheme === "dark" ||
-                    (!["garden", "light"].includes(storedTheme) && prefersDark);
+                    (storedTheme !== "garden" && storedTheme !== "light" && prefersDark);
                 document.documentElement.dataset.theme = isDark ? "forest" : "garden";
             })();
         </script>
@@ -85,9 +123,11 @@ const ogImage = new URL(pageImage ?? site.defaultImage, siteUrl).href;
         </script>
     </head>
     <body>
-        <a class="skip-link btn btn-primary" href="#main-content">Skip to main content</a>
-        <div class="site-shell">
-            <div class="header-slot">
+        <a class="btn btn-primary fixed top-4 left-4 z-50 -translate-y-[200%] focus:translate-y-0" href="#main-content">
+            Skip to main content
+        </a>
+        <div class="relative flex min-h-svh flex-col overflow-x-clip [container-type:inline-size]">
+            <div class="sticky top-0 z-20">
                 <Header />
                 <div class="scroll-progress" aria-hidden="true">
                     <div class="page-container scroll-progress__track">
@@ -95,44 +135,19 @@ const ogImage = new URL(pageImage ?? site.defaultImage, siteUrl).href;
                     </div>
                 </div>
             </div>
-            <main id="main-content">
+            <main id="main-content" class="relative min-h-[75dvh] min-w-0 flex-1 px-gutter">
                 <slot />
             </main>
-            <div class="footer-slot">
-                <Footer />
-            </div>
+            <Footer />
         </div>
     </body>
 </html>
 
 <style>
-    .skip-link {
-        position: fixed;
-        top: 1rem;
-        left: 1rem;
-        z-index: 100;
-        transform: translateY(-200%);
-    }
-    .skip-link:focus {
-        transform: translateY(0);
-    }
-    .site-shell {
-        position: relative;
-        container-type: inline-size;
-        overflow-x: clip;
-        display: flex;
-        flex-direction: column;
-        min-height: 100svh;
-    }
-    .header-slot {
-        position: sticky;
-        top: 0;
-        z-index: 20;
-    }
     .scroll-progress {
         display: none;
-        padding-inline: var(--page-gutter);
-        padding-bottom: var(--space-2);
+        padding-inline: var(--spacing-gutter);
+        padding-bottom: 0.75rem;
         background: var(--color-base-100);
         pointer-events: none;
     }
@@ -162,12 +177,5 @@ const ogImage = new URL(pageImage ?? site.defaultImage, siteUrl).href;
     }
     :global([data-scrollable="true"]) .scroll-progress {
         display: block;
-    }
-    main {
-        position: relative;
-        flex: 1;
-        min-height: 75dvh;
-        min-width: 0;
-        padding-inline: var(--page-gutter);
     }
 </style>

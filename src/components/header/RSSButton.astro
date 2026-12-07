@@ -2,16 +2,6 @@
 import { Icon } from "astro-icon/components";
 ---
 
-<a class="link rss-link" href="/rss.xml"><Icon name="ic:outline-rss-feed" aria-hidden="true" />rss feed</a>
-<style>
-    .rss-link {
-        display: inline-flex;
-        align-items: center;
-        gap: var(--space-1);
-        text-transform: lowercase;
-    }
-    .rss-link :global(svg) {
-        width: 1rem;
-        height: 1rem;
-    }
-</style>
+<a class="link inline-flex items-center gap-2 lowercase" href="/rss.xml">
+    <Icon class="size-4" name="ic:outline-rss-feed" aria-hidden="true" />rss feed
+</a>

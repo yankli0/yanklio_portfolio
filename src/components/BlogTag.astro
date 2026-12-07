@@ -2,20 +2,12 @@
 interface Props {
     text: string;
 }
+
 const { text } = Astro.props;
 ---
 
-<span class="badge blog-tag">#{text}</span>
-<style>
-    .blog-tag {
-        border: 0;
-        background: var(--color-base-200);
-        color: var(--color-accent);
-        font-family: var(--font-mono);
-        font-size: var(--text-small);
-        font-weight: 400;
-        height: auto;
-        padding: 0.15rem 0.5rem;
-        text-transform: lowercase;
-    }
-</style>
+<span
+    class="badge badge-soft badge-sm h-auto border-0 bg-base-200 px-2 py-[0.15rem] text-small font-normal text-accent lowercase"
+>
+    #{text}
+</span>
